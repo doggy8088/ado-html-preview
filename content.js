@@ -44,38 +44,28 @@
   const WRAP_ID = '__ado_js_preview_wrap';
   const FRAME_ATTR = 'data-ado-js-preview';
   const ATT_FRAME_ATTR = 'data-ado-att-preview'; // 工作項目附件預覽的 iframe（與 repo 檔的內嵌預覽分開管理）
-  const LABELS = {
-    html: {
-      inline: '完整預覽 (內嵌)', inlineTitle: '在目前的預覽區塊以啟用 JavaScript 的方式顯示完整網頁',
-      window: '完整預覽 (全螢幕)', windowTitle: '在新視窗以啟用 JavaScript 的方式全螢幕預覽此 HTML',
-      windowSuffix: '完整預覽',
-    },
-    md: {
-      inline: 'Markdown 預覽 (內嵌)', inlineTitle: '在目前的預覽區塊以更易讀的排版顯示此 Markdown（支援深淺色、目錄、mermaid）',
-      window: 'Markdown 預覽 (全螢幕)', windowTitle: '在新視窗以更易讀的排版全螢幕預覽此 Markdown',
-      windowSuffix: 'Markdown 預覽',
-    },
-    pdf: {
-      inline: 'PDF 預覽 (內嵌)', inlineTitle: '在 Preview 頁籤用 Chrome 內建的 PDF 檢視器顯示此 PDF',
-      window: 'PDF 預覽 (全螢幕)', windowTitle: '在新視窗用 Chrome 內建的 PDF 檢視器全螢幕預覽此 PDF',
-      windowSuffix: 'PDF 預覽',
-    },
-    xlsx: {
-      inline: 'Excel 預覽 (內嵌)', inlineTitle: '在 Preview 頁籤以主題化的唯讀表格顯示此 Excel 工作簿',
-      window: 'Excel 預覽 (全螢幕)', windowTitle: '在新視窗以主題化的唯讀表格全螢幕預覽此 Excel 工作簿',
-      windowSuffix: 'Excel 預覽',
-    },
-    docx: {
-      inline: 'Word 預覽 (內嵌)', inlineTitle: '在 Preview 頁籤以高保真版面顯示此 Word 文件',
-      window: 'Word 預覽 (全螢幕)', windowTitle: '在新視窗以高保真版面全螢幕預覽此 Word 文件',
-      windowSuffix: 'Word 預覽',
-    },
-    pptx: {
-      inline: 'PowerPoint 預覽 (內嵌)', inlineTitle: '在 Preview 頁籤以高保真版面顯示此 PowerPoint 簡報',
-      window: 'PowerPoint 預覽 (全螢幕)', windowTitle: '在新視窗以高保真版面全螢幕預覽此 PowerPoint 簡報',
-      windowSuffix: 'PowerPoint 預覽',
-    },
+  const message = (key, substitution) => chrome.i18n.getMessage(key, substitution);
+  const PREVIEW_FORMATS = {
+    html: 'Html',
+    md: 'Markdown',
+    pdf: 'Pdf',
+    xlsx: 'Excel',
+    docx: 'Word',
+    pptx: 'PowerPoint',
   };
+  const LABELS = Object.fromEntries(Object.entries(PREVIEW_FORMATS).map(([kind, format]) => {
+    const name = message(`previewName${format}`);
+    return [kind, {
+      inline: message('btnInlinePreview', name),
+      inlineTitle: message(`previewTooltip${format}Inline`),
+      window: message('btnFullScreenPreview', name),
+      windowTitle: message(`previewTooltip${format}FullScreen`),
+      windowSuffix: name,
+    }];
+  }));
+  const LOADING_LABEL = message('previewLoading');
+  // 擴充功能重新載入後，舊頁面的擴充功能 API 可能已失效，先取好重新整理的提示。
+  const EXTENSION_UPDATED_LABEL = message('previewRetry', message('previewExtensionUpdated'));
   const MERMAID_URL = chrome.runtime.getURL('vendor/mermaid.min.js');
 
   // 檔案類型：HTML（.html / .htm）、Markdown（.md / .markdown）、PDF（.pdf）、Excel（.xlsx）、Word（.docx）與 PowerPoint（.pptx）；其他檔案不支援預覽
@@ -691,10 +681,10 @@ scan(document.documentElement);
     const tab = document.querySelector('.bolt-tabbar #__bolt-tab-preview')
       || [...document.querySelectorAll('.bolt-tabbar [role="tab"]')]
         .find((t) => /^preview$/i.test(t.textContent.trim()));
-    if (!tab) throw new Error('找不到 Preview 頁籤');
+    if (!tab) throw new Error(message('previewTabMissing'));
     tab.click();
     for (let i = 0; i < 40 && !(frame = find()); i++) await sleep(100);
-    if (!frame) throw new Error('Preview 區塊尚未出現，請再試一次');
+    if (!frame) throw new Error(message('previewContentPending'));
     return frame;
   }
 
@@ -768,7 +758,7 @@ scan(document.documentElement);
       if (pane) return pane;
       await sleep(100);
     }
-    throw new Error('找不到檔案內容區塊（.bolt-tabbar ~ .page-content），請回報此檔案頁的 DOM');
+    throw new Error(message('previewFileContentMissing'));
   }
 
   // 內嵌預覽（PDF / xlsx / docx / pptx 共用）：PDF 交給 Chrome 內建檢視器，xlsx / docx / pptx 交給各自的唯讀預覽文件
@@ -786,7 +776,7 @@ scan(document.documentElement);
     clearInlinePreview(); // 這次是最新的；若仍有舊預覽（例如同一檔案重按），先清掉
 
     const tab = ensureDocPreviewTab();
-    if (!tab) throw new Error('找不到頁籤列，無法建立 Preview 頁籤');
+    if (!tab) throw new Error(message('previewTabBarMissing'));
 
     const f = document.createElement('iframe');
     f.setAttribute(FRAME_ATTR, '1');
@@ -1050,10 +1040,10 @@ scan(document.documentElement);
     // 所以用與 background 寫入時相同的物件來量，而不是只量 HTML 字串
     const size = byteSize(JSON.stringify({ html, title, info }));
     if (size > PAYLOAD_MAX_BYTES) {
-      throw new Error(`預覽內容 ${(size / 1024 / 1024).toFixed(1)} MB 超過全螢幕模式的暫存上限（10 MB），請改用內嵌預覽`);
+      throw new Error(message('previewTooLarge', (size / 1024 / 1024).toFixed(1)));
     }
     const reply = await chrome.runtime.sendMessage({ type: 'open-preview', html, title, info });
-    if (!reply?.ok) throw new Error(reply?.error || '無法開啟預覽視窗');
+    if (!reply?.ok) throw new Error(reply?.error || message('previewWindowUnavailable'));
   }
 
   // PDF 的全螢幕：popup 視窗直接交給 Chrome 內建的 PDF 檢視器，與內嵌模式共用同一套抓檔邏輯（見「PDF」段落）
@@ -1062,7 +1052,7 @@ scan(document.documentElement);
     // 明確給 left / top / width / height（沿用來源視窗的位置與大小）：macOS 上依賴預設尺寸的 popup 可能變成 1×33px。
     const w = window.open('', '_blank',
       `popup=1,left=${window.screenX},top=${window.screenY},width=${window.outerWidth},height=${window.outerHeight}`);
-    if (!w) throw new Error('瀏覽器攔截了彈出視窗，請允許 dev.azure.com 的彈出式視窗');
+    if (!w) throw new Error(message('previewPopupBlocked'));
     w.opener = null; // PDF 檢視器不需要回連這個分頁
     try {
       // blob URL 由這個 ADO 分頁建立（建立者存活，popup 才載得動）；導覽後顯示的就是 PDF 檢視器
@@ -1404,15 +1394,15 @@ document.addEventListener('keydown',function(e){
       'color:#fff;cursor:pointer;font-size:13px;line-height:1.4;white-space:nowrap';
     btn.addEventListener('click', async () => {
       btn.disabled = true;
-      btn.textContent = '載入中…';
+      btn.textContent = LOADING_LABEL;
       try {
         await action();
         btn.textContent = label;
       } catch (e) {
-        const msg = /Extension context invalidated/i.test(e.message)
-          ? '擴充功能已更新，請重新整理頁面'
-          : e.message;
-        btn.textContent = `失敗：${msg}（再試一次）`;
+        const detail = String(e?.message ?? e);
+        btn.textContent = /Extension context invalidated/i.test(detail)
+          ? EXTENSION_UPDATED_LABEL
+          : message('previewRetry', detail);
       } finally {
         btn.disabled = false;
       }

@@ -6,5 +6,115 @@
   "appDesc": {
     "message": "Preview files in your Azure DevOps Repos right in the browser: HTML runs with JavaScript, inline or full-screen.",
     "description": "Short description (max 132 characters)."
+  },
+  "btnInlinePreview": {
+    "message": "$preview$ (inline)",
+    "placeholders": {
+      "preview": {
+        "content": "$1"
+      }
+    }
+  },
+  "btnFullScreenPreview": {
+    "message": "$preview$ (full screen)",
+    "placeholders": {
+      "preview": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewNameHtml": {
+    "message": "Full preview"
+  },
+  "previewTooltipHtmlInline": {
+    "message": "Preview the full HTML page here with JavaScript enabled"
+  },
+  "previewTooltipHtmlFullScreen": {
+    "message": "Preview this HTML full screen in a new window with JavaScript enabled"
+  },
+  "previewNameMarkdown": {
+    "message": "Markdown preview"
+  },
+  "previewTooltipMarkdownInline": {
+    "message": "Preview this Markdown here with themes, a table of contents, and Mermaid diagrams"
+  },
+  "previewTooltipMarkdownFullScreen": {
+    "message": "Preview this Markdown full screen in a new window"
+  },
+  "previewNamePdf": {
+    "message": "PDF preview"
+  },
+  "previewTooltipPdfInline": {
+    "message": "Preview this PDF in the Preview tab using the browser's built-in PDF viewer"
+  },
+  "previewTooltipPdfFullScreen": {
+    "message": "Preview this PDF full screen in a new window using the browser's built-in PDF viewer"
+  },
+  "previewNameExcel": {
+    "message": "Excel preview"
+  },
+  "previewTooltipExcelInline": {
+    "message": "Preview this Excel workbook as read-only tables in the Preview tab"
+  },
+  "previewTooltipExcelFullScreen": {
+    "message": "Preview this Excel workbook as read-only tables full screen in a new window"
+  },
+  "previewNameWord": {
+    "message": "Word preview"
+  },
+  "previewTooltipWordInline": {
+    "message": "Preview this Word document with its original layout in the Preview tab"
+  },
+  "previewTooltipWordFullScreen": {
+    "message": "Preview this Word document with its original layout full screen in a new window"
+  },
+  "previewNamePowerPoint": {
+    "message": "PowerPoint preview"
+  },
+  "previewTooltipPowerPointInline": {
+    "message": "Preview this PowerPoint presentation with its original layout in the Preview tab"
+  },
+  "previewTooltipPowerPointFullScreen": {
+    "message": "Preview this PowerPoint presentation with its original layout full screen in a new window"
+  },
+  "previewLoading": {
+    "message": "Loading…"
+  },
+  "previewRetry": {
+    "message": "Failed: $detail$ (try again)",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewExtensionUpdated": {
+    "message": "The extension was updated. Refresh this page."
+  },
+  "previewTabMissing": {
+    "message": "The Preview tab could not be found"
+  },
+  "previewContentPending": {
+    "message": "The preview area is still loading"
+  },
+  "previewFileContentMissing": {
+    "message": "The file content area could not be found (.bolt-tabbar ~ .page-content). Please report this file page’s DOM."
+  },
+  "previewTabBarMissing": {
+    "message": "The tab bar could not be found. The Preview tab could not be created."
+  },
+  "previewTooLarge": {
+    "message": "The preview ($size$ MB) exceeds the full-screen storage limit (10 MB). Use inline preview.",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewWindowUnavailable": {
+    "message": "The preview window could not be opened"
+  },
+  "previewPopupBlocked": {
+    "message": "The browser blocked the pop-up. Allow pop-ups from dev.azure.com."
   }
 }
