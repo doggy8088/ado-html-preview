@@ -6,5 +6,115 @@
   "appDesc": {
     "message": "在瀏覽器裡直接預覽 Azure DevOps Repos 的檔案：HTML 可執行 JavaScript，內嵌或全螢幕皆可。",
     "description": "簡短描述（最多 132 字元）。"
+  },
+  "btnInlinePreview": {
+    "message": "$preview$ (內嵌)",
+    "placeholders": {
+      "preview": {
+        "content": "$1"
+      }
+    }
+  },
+  "btnFullScreenPreview": {
+    "message": "$preview$ (全螢幕)",
+    "placeholders": {
+      "preview": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewNameHtml": {
+    "message": "完整預覽"
+  },
+  "previewTooltipHtmlInline": {
+    "message": "在目前的預覽區塊以啟用 JavaScript 的方式顯示完整網頁"
+  },
+  "previewTooltipHtmlFullScreen": {
+    "message": "在新視窗以啟用 JavaScript 的方式全螢幕預覽此 HTML"
+  },
+  "previewNameMarkdown": {
+    "message": "Markdown 預覽"
+  },
+  "previewTooltipMarkdownInline": {
+    "message": "在目前的預覽區塊以更易讀的排版顯示此 Markdown（支援深淺色、目錄、mermaid）"
+  },
+  "previewTooltipMarkdownFullScreen": {
+    "message": "在新視窗以更易讀的排版全螢幕預覽此 Markdown"
+  },
+  "previewNamePdf": {
+    "message": "PDF 預覽"
+  },
+  "previewTooltipPdfInline": {
+    "message": "在 Preview 頁籤用 Chrome 內建的 PDF 檢視器顯示此 PDF"
+  },
+  "previewTooltipPdfFullScreen": {
+    "message": "在新視窗用 Chrome 內建的 PDF 檢視器全螢幕預覽此 PDF"
+  },
+  "previewNameExcel": {
+    "message": "Excel 預覽"
+  },
+  "previewTooltipExcelInline": {
+    "message": "在 Preview 頁籤以主題化的唯讀表格顯示此 Excel 工作簿"
+  },
+  "previewTooltipExcelFullScreen": {
+    "message": "在新視窗以主題化的唯讀表格全螢幕預覽此 Excel 工作簿"
+  },
+  "previewNameWord": {
+    "message": "Word 預覽"
+  },
+  "previewTooltipWordInline": {
+    "message": "在 Preview 頁籤以高保真版面顯示此 Word 文件"
+  },
+  "previewTooltipWordFullScreen": {
+    "message": "在新視窗以高保真版面全螢幕預覽此 Word 文件"
+  },
+  "previewNamePowerPoint": {
+    "message": "PowerPoint 預覽"
+  },
+  "previewTooltipPowerPointInline": {
+    "message": "在 Preview 頁籤以高保真版面顯示此 PowerPoint 簡報"
+  },
+  "previewTooltipPowerPointFullScreen": {
+    "message": "在新視窗以高保真版面全螢幕預覽此 PowerPoint 簡報"
+  },
+  "previewLoading": {
+    "message": "載入中…"
+  },
+  "previewRetry": {
+    "message": "失敗：$detail$（再試一次）",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewExtensionUpdated": {
+    "message": "擴充功能已更新，請重新整理頁面"
+  },
+  "previewTabMissing": {
+    "message": "找不到 Preview 頁籤"
+  },
+  "previewContentPending": {
+    "message": "Preview 區塊尚未出現"
+  },
+  "previewFileContentMissing": {
+    "message": "找不到檔案內容區塊（.bolt-tabbar ~ .page-content），請回報此檔案頁的 DOM"
+  },
+  "previewTabBarMissing": {
+    "message": "找不到頁籤列，無法建立 Preview 頁籤"
+  },
+  "previewTooLarge": {
+    "message": "預覽內容 $size$ MB 超過全螢幕模式的暫存上限（10 MB），請改用內嵌預覽",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewWindowUnavailable": {
+    "message": "無法開啟預覽視窗"
+  },
+  "previewPopupBlocked": {
+    "message": "瀏覽器攔截了彈出視窗，請允許 dev.azure.com 的彈出式視窗"
   }
 }
