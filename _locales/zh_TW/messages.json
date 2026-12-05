@@ -80,6 +80,19 @@
   "previewLoading": {
     "message": "載入中…"
   },
+  "previewPageLanguage": {
+    "message": "zh-Hant",
+    "description": "全螢幕預覽視窗介面的 BCP 47 語言標記。"
+  },
+  "previewPageTitle": {
+    "message": "HTML 預覽"
+  },
+  "previewPageMissingData": {
+    "message": "缺少預覽資料。"
+  },
+  "previewPageExpiredData": {
+    "message": "預覽資料已失效，請回 Azure DevOps 重新開啟全螢幕預覽。"
+  },
   "previewRetry": {
     "message": "失敗：$detail$（再試一次）",
     "placeholders": {
