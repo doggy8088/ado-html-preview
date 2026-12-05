@@ -5,15 +5,21 @@
 // 上一頁（popup 視窗沒有工具列，用鍵盤或文件左上角的「←」鈕）會逐頁回到上一份文件。
 
 (async () => {
+  const message = (key) => chrome.i18n.getMessage(key);
+  // 語言標記跟著實際顯示的語系，未翻譯的瀏覽器語系會和文案一樣回退到英文。
+  document.documentElement.lang = message('previewPageLanguage');
+  const title = message('previewPageTitle');
+  document.title = title;
   const msg = document.getElementById('msg');
+  msg.textContent = message('previewLoading');
   const id = location.hash.slice(1);
-  if (!id) { msg.textContent = '缺少預覽資料。'; return; }
+  if (!id) { msg.textContent = message('previewPageMissingData'); return; }
 
   const data = (await chrome.storage.session.get(id))[id];
-  if (!data) { msg.textContent = '預覽資料已失效，請回 Azure DevOps 重新點選「完整預覽 (全螢幕)」。'; return; }
+  if (!data) { msg.textContent = message('previewPageExpiredData'); return; }
   chrome.storage.session.remove(id);
 
-  document.title = data.title || 'HTML 預覽';
+  document.title = data.title || title;
 
   // 換頁堆疊：第 k 頁的完整內容與檔案資訊。上一頁重新載入 sandbox.html?nav=k 時由這裡取回內容。
   const pages = [{ html: data.html, info: data.info }];

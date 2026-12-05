@@ -80,6 +80,19 @@
   "previewLoading": {
     "message": "Loading…"
   },
+  "previewPageLanguage": {
+    "message": "en",
+    "description": "BCP 47 language tag for the full-screen preview window's interface."
+  },
+  "previewPageTitle": {
+    "message": "HTML preview"
+  },
+  "previewPageMissingData": {
+    "message": "Preview data is missing."
+  },
+  "previewPageExpiredData": {
+    "message": "This preview has expired. Return to Azure DevOps and open the full-screen preview again."
+  },
   "previewRetry": {
     "message": "Failed: $detail$ (try again)",
     "placeholders": {
