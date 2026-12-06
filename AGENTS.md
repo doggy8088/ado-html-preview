@@ -149,6 +149,9 @@ PowerPoint 檔（.pptx）是「PowerPoint 預覽 (內嵌)」與「PowerPoint 預
   標題檔名是 `.html` / `.htm` / `.md` / `.markdown` 時，隱藏 React 管理的內容節點、在 `.attachment-preview-content` 內插入 sandbox iframe（blob: 文件、補 nonce），
   標題列加「原始碼 / 預覽」切換鈕。對話框只有檔名：以 `/{org}/_apis/wit/workitems/{id}?$expand=relations` 取 `AttachedFile` 關聯、依 `attributes.name` 比對，
   同名附件不只一份時抓回內容與 ADO 顯示的 `<pre>` 原始碼比對。工作項目 id 取自 `/_workitems/edit/{id}` 或 `?workitem={id}`。
+  檔名與原始碼一律以 `looseText`（NFKC＋去除所有空白）寬鬆比對：中英文自動加空格的擴充功能（盤古之白類）會改寫 ADO 的 DOM 文字
+  （實測標題 `2026-11-30-x.html` → `2026-11-30 - x.html`），完全相等比對會「找不到附件」；檔名比對不到時改在同類型附件裡比對內容。
+  抓檔一律帶 API 上的真實檔名、預覽內容取自 API 原檔（不從被改寫過的 `<pre>` 取）。
   狀態（`att`）與 repo 檔的內嵌預覽（`active`）**必須分開**：`reconcileInlinePreview()` 在非 repo 頁面會清掉 `active`。
   原始碼檢視的大小來自 `.text-attachment-preview` 的 min/max 寬高，隱藏後容器會塌成 300×150，所以預覽時容器改成 `flex:1; align-self:stretch` 撐滿左右箭頭之間。
   附件沒有目錄：不做相對路徑資源內嵌、不注入 `linkFixScript`（它需要 repo 資訊），改用 `attachmentLinkScript`（#錨點、外部連結開新分頁、Esc 轉給父頁面關閉對話框）。
