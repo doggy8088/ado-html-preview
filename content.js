@@ -41,6 +41,18 @@
 // 每份文件左上角另有「← 上一頁」小圓鈕（見「就地換頁」段落）。
 
 (() => {
+  // 單一實例：同一個分頁可能同時跑好幾份本腳本——商店版與開發中的 unpacked 版同時啟用、或另裝了 Tampermonkey 版。
+  // 各份的 isolated world 互不相通，按鈕與 Preview 頁籤靠 id / 屬性去重看起來只有一組，
+  // 但每份都會各自自動預覽，畫面上就疊出兩個預覽 iframe。所以用 DOM（各 world 共用）上的標記搶先登記，
+  // 後到的那份整個不啟動。Tampermonkey 版使用同一個標記。
+  const OWNER_ATTR = 'data-ado-html-preview-owner';
+  const ownerRoot = document.documentElement;
+  if (ownerRoot.hasAttribute(OWNER_ATTR)) {
+    console.info(`[Azure DevOps HTML Preview] 已有另一份預覽腳本在執行（${ownerRoot.getAttribute(OWNER_ATTR)}），這一份（${chrome.runtime.id}）不啟動`);
+    return;
+  }
+  ownerRoot.setAttribute(OWNER_ATTR, `extension:${chrome.runtime.id}`);
+
   const WRAP_ID = '__ado_js_preview_wrap';
   const FRAME_ATTR = 'data-ado-js-preview';
   const ATT_FRAME_ATTR = 'data-ado-att-preview'; // 工作項目附件預覽的 iframe（與 repo 檔的內嵌預覽分開管理）

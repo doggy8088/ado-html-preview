@@ -3,6 +3,18 @@
 「Azure DevOps HTML Preview」所有版本的變更紀錄，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
 每個版本的完整說明（含運作方式與已知限制）見 [`release-notes/`](release-notes/) 內的對應檔案，發布包見 [GitHub Releases](https://github.com/doggy8088/ado-html-preview/releases)。
 
+## [0.4.8] – 2026-12-09 — 修正同時安裝多份時預覽重複顯示
+
+> 完整說明：[release-notes/v0.4.8.md](release-notes/v0.4.8.md)
+
+### 修正
+
+- **內嵌預覽**：同一個瀏覽器同時啟用兩份本擴充功能（例如商店版與開發用的未封裝版），或另裝了 Tampermonkey 版時，每一份都各自自動預覽，畫面上下疊出兩個預覽。現在同一個分頁只有先載入的那份運作，後到的那份不啟動。
+
+### 已知限制
+
+- 另一份仍是 v0.4.7 以前的擴充功能或 v0.4.4 以前的 Tampermonkey 版時，舊版不會讓出，仍可能重複顯示。
+
 ## [0.4.7] – 2026-12-07 — 修正工作項目附件預覽與中英文自動加空格工具的相容性
 
 > 完整說明：[release-notes/v0.4.7.md](release-notes/v0.4.7.md)

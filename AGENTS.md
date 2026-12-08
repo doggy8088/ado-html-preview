@@ -156,6 +156,9 @@ PowerPoint 檔（.pptx）是「PowerPoint 預覽 (內嵌)」與「PowerPoint 預
   原始碼檢視的大小來自 `.text-attachment-preview` 的 min/max 寬高，隱藏後容器會塌成 300×150，所以預覽時容器改成 `flex:1; align-self:stretch` 撐滿左右箭頭之間。
   附件沒有目錄：不做相對路徑資源內嵌、不注入 `linkFixScript`（它需要 repo 資訊），改用 `attachmentLinkScript`（#錨點、外部連結開新分頁、Esc 轉給父頁面關閉對話框）。
   實測方式：ego-browser 在真的工作項目頁以 `page.evaluate` 注入 vendor（暫時把 AMD 的 `window.define` 設為 undefined）＋ `md-*.js` ＋ content.js（stub `chrome.runtime`）。Tampermonkey 版要同步。
+- 單一實例：`content.js` 與 Tampermonkey 版開頭以 `<html data-ado-html-preview-owner>` 搶先登記，後到的那份整個不啟動。
+  同一分頁同時跑商店版＋unpacked 版（或＋userscript）時，按鈕與 Preview 頁籤雖靠 id / 屬性去重，自動預覽卻會各做一次、疊出兩個 iframe（推測的 v0.4.8 回報成因，尚待瀏覽器實測確認）。
+  兩邊必須用同一個屬性名，不要拿掉這段檢查。
 - 改完程式後需到 `chrome://extensions` 重新載入擴充功能，並重新整理 Azure DevOps 頁面才會生效。
 - Markdown 預覽的 DOM 結構由 `md-shell.js` 決定、樣式只在 `md-theme.js`；改版面請先改 CSS，真的需要新元素再動 shell，並同步更新 Tampermonkey 版本（它把三個 md-*.js 內嵌在同一個檔案裡）。
 - Markdown 預覽的 iframe 取代的是 ADO 的 `.markdown-preview-container`（Markdown 沒有 srcdoc iframe）；ADO 的深色模式以 `body.ms-vss-web-vsts-theme-dark` 判斷，預覽文件的初始主題由此決定，之後可在預覽內切換。
